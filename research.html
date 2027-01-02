@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research Labs — AAEIO at CU Boulder</title>
 <!-- ==========================================================================
-     HIDDEN PAGE â€” kept deliberately, not dead code.
+     HIDDEN PAGE - kept deliberately, not dead code.
 
      The Research Labs division has not launched, so nothing on the site links
      here: the nav and footer entries on every other page are commented out
@@ -20,7 +20,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2.5 27.5 9.25v13.5L16 29.5 4.5 22.75V9.25z' fill='none' stroke='%23CFB87C' stroke-width='3'/><circle cx='16' cy='16' r='4.75' fill='none' stroke='%23CFB87C' stroke-width='3'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -46,9 +46,14 @@
     <nav class="nav__menu" id="site-menu" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="events.html">Events</a>
+      <details class="nav__group">
+        <summary>Programs</summary>
+        <div class="nav__sub">
+          <a href="events.html">Events</a>
+          <a href="research.html" aria-current="page">Research Labs</a>
+        </div>
+      </details>
       <a href="team.html">Team</a>
-      <a href="research.html" aria-current="page">Research Labs</a>
       <a class="nav__cta" href="join.html">Join</a>
       <a class="nav__ext" href="https://www.aaeiousa.org/" target="_blank" rel="noopener">National &#8599;</a>
     </nav>
@@ -57,18 +62,17 @@
 
 <main id="main">
 
-  <section class="hero hero--page">
+  <section class="hero">
     <div class="wrap">
-      <p class="badge">Division in development</p>
       <h1>AAEIO Research Labs</h1>
       <p class="lede">
-        A chapter division that puts small student teams on real engineering problems —
-        scoped by a faculty member or an industry sponsor, run over a semester, and finished
-        with something you can hand to someone: a prototype, a dataset, a model, a report.
+        A planned chapter division that puts small student teams on real engineering
+        problems. Each is scoped by a faculty member or an industry sponsor, runs over a
+        semester, and ends with something you can hand to someone: a prototype, a dataset, a model, a report.
       </p>
-      <div class="btn-row">
-        <a class="btn btn--gold" href="#interest">Register interest</a>
-        <a class="btn btn--ghost" href="#how">How it will work</a>
+      <div class="actions">
+        <a class="btn" href="#interest">Register interest</a>
+        <a class="go" href="#how">How it will work</a>
       </div>
     </div>
   </section>
@@ -76,9 +80,8 @@
   <!-- ===================== WHY ===================== -->
   <section class="section">
     <div class="wrap">
-      <div class="split split--lead">
+      <div class="split">
         <div>
-          <p class="eyebrow">The gap this fills</p>
           <h2>Research should not require knowing the right professor</h2>
           <p>
             Undergraduate research at a large university tends to run on access. The students
@@ -89,8 +92,8 @@
           <p>
             Research Labs is the chapter&rsquo;s answer. Instead of each student negotiating
             their way into a group alone, the division collects problems from faculty and
-            industry, forms teams around them, and provides the structure — scope, milestones,
-            review, and a final deliverable — that makes the work worth putting on a resume or
+            industry, forms teams around them, and provides the structure (scope, milestones,
+            review and a final deliverable) that makes the work worth putting on a resume or
             into a graduate application.
           </p>
           <p>
@@ -99,7 +102,7 @@
             redesign, a construction-sequencing analysis, or a control system for a test rig.
           </p>
         </div>
-        <div>
+        <div class="stack">
           <div class="notice">
             <p>
               <strong>Status: planned, not yet operating.</strong> This page describes a
@@ -108,77 +111,67 @@
               plainly than imply otherwise.
             </p>
           </div>
-          <div class="grid mt-2">
-            <div class="card">
-              <span class="card__num">What you leave with</span>
-              <h3>A deliverable and a reference</h3>
+          <div class="notice">
+              <h3>You leave with a deliverable and a reference</h3>
               <p>
                 Every completed project ends in a written technical report, a showcase
                 presentation, and a sponsor or faculty contact who has watched you work for a
                 semester and can say something specific about it.
               </p>
             </div>
-          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===================== TRACKS ===================== -->
-  <section class="section section--panel">
+  <section class="section section--ink">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow">Scope</p>
         <h2>Proposed tracks</h2>
         <p class="lede">
-          Deliberately broad, and deliberately grouped by problem rather than by department —
-          most interesting problems need two or three departments in the room.
+          Deliberately broad, and deliberately grouped by problem rather than by department. Most
+          interesting problems need two or three departments in the room.
         </p>
       </div>
 
-      <div class="grid grid--3">
-        <div class="card">
-          <span class="card__num">Track 01</span>
+      <div class="programs programs--3">
+        <div>
           <h3>Structures &amp; built environment</h3>
           <p>
             Structural behavior, building systems and energy performance, construction methods
             and sequencing, infrastructure condition assessment, geotechnical and seismic work.
           </p>
         </div>
-        <div class="card">
-          <span class="card__num">Track 02</span>
+        <div>
           <h3>Energy, water &amp; environment</h3>
           <p>
             Power and thermal systems, renewable integration, water treatment and resources,
             air and water quality monitoring, life-cycle and sustainability analysis.
           </p>
         </div>
-        <div class="card">
-          <span class="card__num">Track 03</span>
+        <div>
           <h3>Aerospace &amp; propulsion</h3>
           <p>
             Vehicle and subsystem design, structures and thermal control, propulsion testing,
             GNC, mission analysis, and small-satellite and payload work.
           </p>
         </div>
-        <div class="card">
-          <span class="card__num">Track 04</span>
+        <div>
           <h3>Materials &amp; manufacturing</h3>
           <p>
             Characterization and failure analysis, additive and conventional manufacturing
             process development, fixturing and metrology, and reliability testing.
           </p>
         </div>
-        <div class="card">
-          <span class="card__num">Track 05</span>
+        <div>
           <h3>Bioengineering &amp; health</h3>
           <p>
             Devices and instrumentation, biomechanics, biological process engineering,
             diagnostics, and the regulatory and human-factors side of medical hardware.
           </p>
         </div>
-        <div class="card">
-          <span class="card__num">Track 06</span>
+        <div>
           <h3>Systems, controls &amp; autonomy</h3>
           <p>
             Instrumentation and data acquisition, control design, robotics and mechatronics,
@@ -193,7 +186,6 @@
   <section class="section" id="how">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow">Mechanics</p>
         <h2>How a project will run</h2>
         <p class="lede">
           One semester, start to finish. Teams of three to five, drawn from at least two
@@ -258,19 +250,18 @@
         </div>
 
         <div>
-          <p class="eyebrow">Rules we intend to keep</p>
-          <h3>Guardrails</h3>
+          <h2>Guardrails</h2>
           <p>
             A student research program can quietly turn into free labor or a credential mill.
             These constraints exist to prevent that:
           </p>
-          <ul class="tags mt-2" style="flex-direction:column;align-items:flex-start">
-            <li class="tag">Scoped to finish in one semester &mdash; no open-ended commitments</li>
-            <li class="tag">No GPA cutoff for participation</li>
-            <li class="tag">Credit or compensation arranged where a sponsor can provide it</li>
-            <li class="tag">Authorship and IP agreed in writing before work begins</li>
-            <li class="tag">Faculty oversight on anything involving a lab or human subjects</li>
-            <li class="tag">Teams may decline or exit a project without penalty</li>
+          <ul class="rules">
+            <li>Scoped to finish in one semester, with no open-ended commitments</li>
+            <li>No GPA cutoff for participation</li>
+            <li>Credit or compensation arranged where a sponsor can provide it</li>
+            <li>Authorship and IP agreed in writing before work begins</li>
+            <li>Faculty oversight on anything involving a lab or human subjects</li>
+            <li>Teams may decline or exit a project without penalty</li>
           </ul>
           <div class="notice mt-2">
             <p>
@@ -286,11 +277,10 @@
   </section>
 
   <!-- ===================== TIMELINE ===================== -->
-  <section class="section section--panel">
+  <section class="section section--gold">
     <div class="wrap">
-      <div class="split split--lead">
+      <div class="split">
         <div>
-          <p class="eyebrow">Sequencing</p>
           <h2>Launch plan</h2>
           <p class="lede">
             The division launches after the chapter&rsquo;s core programming is stable. A
@@ -298,14 +288,14 @@
             goodwill, which is harder to get back than it is to earn the first time.
           </p>
           <p class="mt-2">
-            <a class="btn btn--gold" href="#interest">Register interest</a>
+            <a class="btn" href="#interest">Register interest</a>
           </p>
         </div>
         <div>
           <!-- EDIT: adjust to the chapter's real timeline. -->
           <ul class="timeline">
             <li>
-              <span class="when">Stage 01 &middot; Now</span>
+              <span class="when">Stage 1, now</span>
               <h3>Interest and intent</h3>
               <p>
                 Collecting names from students who want to lead or join a team, and from
@@ -313,7 +303,7 @@
               </p>
             </li>
             <li>
-              <span class="when">Stage 02</span>
+              <span class="when">Stage 2</span>
               <h3>Charter and director</h3>
               <p>
                 Division charter approved by the chapter, Director of Research Labs appointed,
@@ -321,15 +311,15 @@
               </p>
             </li>
             <li>
-              <span class="when">Stage 03</span>
+              <span class="when">Stage 3</span>
               <h3>Pilot cohort</h3>
               <p>
                 Two to three projects only, chosen for clear scope and a committed sponsor.
-                Small on purpose — the first cohort exists to find out what breaks.
+                Small on purpose: the first cohort exists to find out what breaks.
               </p>
             </li>
             <li>
-              <span class="when">Stage 04</span>
+              <span class="when">Stage 4</span>
               <h3>Open cohorts</h3>
               <p>
                 Semester-based intake across all tracks, a standing sponsor pipeline, and the
@@ -346,7 +336,6 @@
   <section class="section" id="interest">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow">Get involved early</p>
         <h2>Register interest</h2>
         <p class="lede">
           Expressing interest commits you to nothing. It tells us how many teams to plan for
@@ -354,40 +343,37 @@
         </p>
       </div>
 
-      <div class="grid grid--3">
-        <div class="card">
-          <span class="card__num">Students</span>
-          <h3>Join or lead a team</h3>
+      <div class="programs programs--3">
+        <div>
+          <h3>Students: join or lead a team</h3>
           <p>
             Open to undergraduate and graduate members in any program. Tell us your track
             interest and whether you want to lead. No research experience expected.
           </p>
-          <a class="card__more" href="join.html#interest-form">Add your name &rarr;</a>
+          <p><a class="go" href="join.html#interest-form">Join the chapter</a></p>
         </div>
-        <div class="card">
-          <span class="card__num">Faculty</span>
-          <h3>Sponsor a problem</h3>
+        <div>
+          <h3>Faculty: sponsor a problem</h3>
           <p>
             Have a question worth a semester of careful student attention but not a funded
             position? Send a one-page problem statement and we will scope it with you.
           </p>
-          <a class="card__more" href="mailto:aaeio@colorado.edu?subject=Research%20Labs%20faculty%20sponsor">Email the chapter &rarr;</a>
+          <p><a class="go" href="mailto:aaeiobuffs@colorado.edu?subject=Research%20Labs%20faculty%20sponsor">Email the chapter</a></p>
         </div>
-        <div class="card">
-          <span class="card__num">Industry</span>
-          <h3>Bring a real problem</h3>
+        <div>
+          <h3>Industry: bring a real problem</h3>
           <p>
             Sponsors provide a problem statement, an engineer for milestone reviews, and any
             data or access required. Optional funding supports materials and the showcase.
           </p>
-          <a class="card__more" href="join.html#partner">Partner with us &rarr;</a>
+          <p><a class="go" href="join.html#partner">Partner with us</a></p>
         </div>
       </div>
 
       <div class="notice mt-3">
         <p>
           <strong>Questions before you commit to anything?</strong>
-          Email <a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a> with
+          Email <a href="mailto:aaeiobuffs@colorado.edu">aaeiobuffs@colorado.edu</a> with
           &ldquo;Research Labs&rdquo; in the subject line. We would rather talk through a
           half-formed idea than receive a polished proposal that does not fit.
         </p>
@@ -397,17 +383,13 @@
 
   <section class="cta">
     <div class="wrap">
-      <div class="split">
-        <div>
-          <h2>Build the division with us</h2>
-          <p>
-            It will be shaped by whoever turns up at the start. Join the chapter and say you
-            want in on Research Labs.
-          </p>
-        </div>
-        <div class="btn-row" style="align-items:flex-end">
-          <a class="btn btn--dark" href="join.html">Join AAEIO</a>
-        </div>
+        <h2>Build the division with us</h2>
+        <p>
+          It will be shaped by whoever turns up at the start. Join the chapter and say you
+          want in on Research Labs.
+        </p>
+      <div class="actions">
+        <a class="btn" href="join.html">Join AAEIO</a>
       </div>
     </div>
   </section>
@@ -438,7 +420,7 @@
       <div>
         <h4>Connect</h4>
         <ul class="footer__links">
-          <li><a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a></li>
+          <li><a href="mailto:aaeiobuffs@colorado.edu">aaeiobuffs@colorado.edu</a></li>
           <li><a href="#">Instagram</a></li>
           <li><a href="#">LinkedIn</a></li>
           <li><a href="https://www.aaeiousa.org/" target="_blank" rel="noopener">AAEIO National &#8599;</a></li>
@@ -446,11 +428,12 @@
       </div>
     </div>
     <div class="footer__bottom">
-      <span>&copy; 2026&ndash;27 AAEIO &mdash; CU Boulder Chapter</span>
+      <span>&copy; AAEIO, CU Boulder Chapter</span>
       <span>Open to all majors and all backgrounds</span>
     </div>
   </div>
 </footer>
 
+<script src="assets/js/nav.js" defer></script>
 </body>
 </html>

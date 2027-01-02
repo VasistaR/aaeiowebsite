@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2.5 27.5 9.25v13.5L16 29.5 4.5 22.75V9.25z' fill='none' stroke='%23CFB87C' stroke-width='3'/><circle cx='16' cy='16' r='4.75' fill='none' stroke='%23CFB87C' stroke-width='3'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -34,9 +34,14 @@
     <nav class="nav__menu" id="site-menu" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="events.html">Events</a>
+      <details class="nav__group">
+        <summary>Programs</summary>
+        <div class="nav__sub">
+          <a href="events.html">Events</a>
+          <!-- HIDDEN until the division launches: <a href="research.html">Research Labs</a> -->
+        </div>
+      </details>
       <a href="team.html">Team</a>
-      <!-- HIDDEN until the division launches: <a href="research.html">Research Labs</a> -->
       <a class="nav__cta" href="join.html" aria-current="page">Join</a>
       <a class="nav__ext" href="https://www.aaeiousa.org/" target="_blank" rel="noopener">National &#8599;</a>
     </nav>
@@ -45,18 +50,60 @@
 
 <main id="main">
 
-  <section class="hero hero--page">
+  <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Join</p>
-      <h1>No application. No interview. No cutoff.</h1>
+      <h1>No application, no interview, no cutoff</h1>
       <p class="lede">
-        If you are a CU Boulder student and you want in, you are in. Fill out the form,
-        come to a meeting, and decide from there how involved you want to be.
+        If you are a CU Boulder student and you want in, you are in. Join the group, come to
+        a meeting, and decide from there how involved you want to be.
       </p>
-      <div class="btn-row">
-        <!-- EDIT: replace "#interest-form" with the chapter's Google Form URL once it exists. -->
-        <a class="btn btn--gold" href="#interest-form">Sign up</a>
-        <a class="btn btn--ghost" href="events.html">See what you&rsquo;d be joining</a>
+      <div class="actions">
+        <a class="btn" href="https://buffconnect.colorado.edu/AAEIO/" target="_blank" rel="noopener">Join on BuffConnect &#8599;</a>
+        <a class="go" href="events.html">See what you&rsquo;d be joining</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== JOIN ===================== -->
+  <!-- The BuffConnect buttons open the chapter's own group page. Joining there is what
+       adds someone to the mailing list. -->
+  <section class="section section--ink" id="interest-form">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>Join on BuffConnect</h2>
+          <p>
+            BuffConnect is CU Boulder&rsquo;s home for student groups, and our mailing list
+            lives there. Membership is free.
+          </p>
+          <div class="actions mt-2">
+            <a class="btn" href="https://buffconnect.colorado.edu/AAEIO/" target="_blank" rel="noopener">Open BuffConnect &#8599;</a>
+            <a class="go" href="mailto:aaeiobuffs@colorado.edu">Email us instead</a>
+          </div>
+        </div>
+        <ol class="steps">
+          <li>
+            <div>
+              <h3>Sign in to BuffConnect</h3>
+              <p>Use your CU Boulder login.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Join the group</h3>
+              <p>That puts you on the mailing list for meetings and events.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Come to a meeting</h3>
+              <p>
+                Dates are on the <a href="events.html">events page</a>. Nobody will make you
+                introduce yourself to the room.
+              </p>
+            </div>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
@@ -65,13 +112,11 @@
   <section class="section">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow">Eligibility</p>
         <h2>Who can join</h2>
       </div>
 
-      <div class="grid grid--3">
-        <div class="card">
-          <span class="card__num">Membership</span>
+      <div class="programs programs--3">
+        <div>
           <h3>Undergraduate students</h3>
           <p>
             Any CU Boulder undergraduate, any year, any college. Full voting rights, eligible
@@ -79,8 +124,7 @@
             teams.
           </p>
         </div>
-        <div class="card">
-          <span class="card__num">Membership</span>
+        <div>
           <h3>Graduate students</h3>
           <p>
             MS, PhD and professional master&rsquo;s students. Full voting rights, plus a
@@ -88,8 +132,7 @@
             project team.
           </p>
         </div>
-        <div class="card">
-          <span class="card__num">Affiliate</span>
+        <div>
           <h3>Faculty, alumni &amp; industry</h3>
           <p>
             Non-voting affiliate status for faculty, alumni and practicing engineers who want
@@ -109,111 +152,45 @@
     </div>
   </section>
 
-  <!-- ===================== STEPS ===================== -->
-  <section class="section section--panel">
-    <div class="wrap">
-      <div class="split">
-        <div>
-          <p class="eyebrow">Process</p>
-          <h2>Four steps, about ten minutes</h2>
-          <p>
-            Steps one and two are all that is strictly required. The rest is how you make
-            membership worth something.
-          </p>
-          <p class="mt-2">
-            <a class="btn btn--dark" href="#interest-form">Start now</a>
-          </p>
-        </div>
-        <div>
-          <ol class="steps">
-            <li>
-              <div>
-                <h3>Submit the sign-up form</h3>
-                <p>Name, email, program and year. Two minutes.</p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <h3>Come to a general body meeting</h3>
-                <p>
-                  First week of the month. Food provided. Nobody will make you introduce
-                  yourself to the room.
-                </p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <h3>Pay or waive dues</h3>
-                <p>
-                  Pay at a meeting or online. Request a waiver by email — it is granted
-                  automatically, with no documentation and no follow-up questions.
-                </p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <h3>Pick one thing to be part of</h3>
-                <p>
-                  A mentorship chain, a project team, or a hand with an event.
-                  One is enough.
-                </p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===================== BENEFITS ===================== -->
-  <section class="section">
+  <section class="section section--flush">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow">What membership gets you</p>
-        <h2>Concretely</h2>
+        <h2>What membership gets you</h2>
       </div>
 
-      <div class="grid grid--4">
-        <div class="card">
-          <span class="card__num">01</span>
+      <div class="rows">
+        <div>
           <h3>A mentor</h3>
           <p>Matched placement in a mentorship chain reaching from upperclassmen to practicing engineers.</p>
         </div>
-        <div class="card">
-          <span class="card__num">02</span>
+        <div>
           <h3>The alumni network</h3>
           <p>Access to the national AAEIO professional network and chapter alumni across industries.</p>
         </div>
-        <div class="card">
-          <span class="card__num">03</span>
+        <div>
           <h3>Priority for limited events</h3>
           <p>Site tours, career treks and sprint teams fill by capacity; members go first.</p>
         </div>
-        <div class="card">
-          <span class="card__num">04</span>
+        <div>
           <h3>Resume &amp; interview prep</h3>
           <p>Discipline-matched reviewers and mock interviews, scheduled ahead of recruiting season.</p>
         </div>
-        <!-- HIDDEN until the Research Labs division launches. If you restore this,
-             renumber the cards after it (06, 07, 08 below shift by one).
-        <div class="card">
-          <span class="card__num">05</span>
+        <!-- HIDDEN until the Research Labs division launches. 
+        <div>
           <h3>Research on-ramp</h3>
           <p>First access to <a href="research.html">Research Labs</a> teams and faculty-sponsored problems.</p>
         </div>
         -->
-        <div class="card">
-          <span class="card__num">05</span>
+        <div>
           <h3>Leadership that counts</h3>
           <p>Board and program roles with real budget and scheduling responsibility.</p>
         </div>
-        <div class="card">
-          <span class="card__num">06</span>
+        <div>
           <h3>Cross-department peers</h3>
-          <p>People in the fourteen other programs you never share a lecture hall with.</p>
+          <p>People in the other engineering programs you never share a lecture hall with.</p>
         </div>
-        <div class="card">
-          <span class="card__num">07</span>
+        <div>
           <h3>Somewhere to study</h3>
           <p>Staffed problem sessions by course cluster, every other week.</p>
         </div>
@@ -221,164 +198,26 @@
     </div>
   </section>
 
-  <!-- ===================== DUES ===================== -->
-  <section class="section section--panel">
-    <div class="wrap">
-      <div class="split split--lead">
-        <div>
-          <p class="eyebrow">Cost</p>
-          <h2>Dues</h2>
-          <!-- EDIT: set the chapter's actual dues before publishing. -->
-          <p>
-            Dues are set by member vote each year and kept low on purpose. They cover food at
-            meetings, materials for the design-build sprint, transport for site tours, and the
-            end-of-year banquet.
-          </p>
-          <p>
-            <strong>Any member may request a full waiver by email.</strong> It is granted
-            automatically. You do not need to explain, document, or discuss it, and waived
-            members have identical rights to everyone else. Nobody on the board is told who
-            asked.
-          </p>
-        </div>
-        <div>
-          <dl class="stats" style="margin-top:0;grid-template-columns:repeat(2,1fr);background:var(--line);border-color:var(--line)">
-            <div style="background:var(--paper-2)">
-              <dt style="color:var(--muted)">Per semester</dt>
-              <dd style="color:var(--gold-deep)">$15</dd>
-            </div>
-            <div style="background:var(--paper-2)">
-              <dt style="color:var(--muted)">Full academic year</dt>
-              <dd style="color:var(--gold-deep)">$25</dd>
-            </div>
-            <div style="background:var(--paper-2)">
-              <dt style="color:var(--muted)">Affiliate members</dt>
-              <dd style="color:var(--gold-deep)">Free</dd>
-            </div>
-            <div style="background:var(--paper-2)">
-              <dt style="color:var(--muted)">Waiver on request</dt>
-              <dd style="color:var(--gold-deep)">Always</dd>
-            </div>
-          </dl>
-          <p class="form__note mt-2">
-            Attending events never requires membership or dues. Turn up to as many as you like
-            before deciding.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== FORM ===================== -->
-  <section class="section" id="interest-form">
-    <div class="wrap">
-      <div class="split">
-        <div>
-          <p class="eyebrow">Sign up</p>
-          <h2>Add your name</h2>
-          <p>
-            We use this to send the meeting schedule, match you into a mentorship chain, and
-            gauge interest by program. We do not share it with anyone, including sponsors.
-          </p>
-          <div class="notice mt-2">
-            <p>
-              <strong>Note for whoever maintains this site:</strong> this form is markup only.
-              Static hosting cannot process submissions. Point the chapter&rsquo;s Google Form
-              at the buttons above and either embed it here or replace this form entirely —
-              see <code>README.md</code>.
-            </p>
-          </div>
-        </div>
-
-        <div>
-          <!-- EDIT: replace action="#" with a Google Form / Formspree endpoint,
-               or delete this form and embed the Google Form iframe instead. -->
-          <form class="form" action="#" method="post">
-            <div class="field--row">
-              <div class="field">
-                <label for="name">Full name</label>
-                <input type="text" id="name" name="name" autocomplete="name" required>
-              </div>
-              <div class="field">
-                <label for="email">CU email</label>
-                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@colorado.edu" required>
-              </div>
-            </div>
-
-            <div class="field--row">
-              <div class="field">
-                <label for="program">Program or major</label>
-                <input type="text" id="program" name="program" placeholder="e.g. Civil Engineering">
-              </div>
-              <div class="field">
-                <label for="year">Year</label>
-                <select id="year" name="year">
-                  <option value="">Select&hellip;</option>
-                  <option>First year</option>
-                  <option>Sophomore</option>
-                  <option>Junior</option>
-                  <option>Senior</option>
-                  <option>Master&rsquo;s student</option>
-                  <option>PhD student</option>
-                  <option>Faculty / alumni / industry</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="interest">Most interested in</label>
-              <select id="interest" name="interest">
-                <option value="">Select&hellip;</option>
-                <option>Mentorship</option>
-                <option>Professional development and career prep</option>
-                <option>Design-build and technical projects</option>
-                <!-- HIDDEN until the division launches: <option>Research Labs</option> -->
-                <option>Outreach and service</option>
-                <option>Leadership or a board role</option>
-                <option>Not sure yet</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="notes">Anything else</label>
-              <textarea id="notes" name="notes" placeholder="Questions, accessibility needs, or what you&rsquo;re hoping to get out of it."></textarea>
-            </div>
-
-            <div class="btn-row">
-              <button class="btn btn--gold" type="submit">Submit</button>
-              <a class="btn btn--ghost" href="mailto:aaeio@colorado.edu">Or just email us</a>
-            </div>
-            <p class="form__note">
-              Submitting adds you to the chapter mailing list. Unsubscribe any time by replying
-              to any email.
-            </p>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===================== PARTNER ===================== -->
-  <section class="section section--panel" id="partner">
+  <section class="section section--ink" id="partner">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow">For companies, faculty and alumni</p>
         <h2>Partner with the chapter</h2>
         <p class="lede">
-          The most valuable thing a company can give an engineering student is usually an
+          For companies, faculty and alumni. The most valuable thing a company can give an engineering student is usually an
           engineer for two hours, not a logo on a shirt.
         </p>
       </div>
 
-      <div class="grid grid--4">
-        <div class="card">
+      <div class="programs">
+        <div>
           <h3>Speak or host</h3>
           <p>
             Sit on a panel, run a technical workshop, or host a site or facility tour for a
             dozen students.
           </p>
         </div>
-        <div class="card">
+        <div>
           <h3>Mentor</h3>
           <p>
             Take one or two students in your discipline for a few conversations across a
@@ -386,7 +225,7 @@
           </p>
         </div>
         <!-- HIDDEN until the Research Labs division launches:
-        <div class="card">
+        <div>
           <h3>Sponsor a problem</h3>
           <p>
             Put a real engineering question in front of a student team through
@@ -394,14 +233,14 @@
           </p>
         </div>
         -->
-        <div class="card">
+        <div>
           <h3>Advise</h3>
           <p>
             Join the chapter&rsquo;s alumni advisors and help steer programming, the
             national relationship, and continuity year to year.
           </p>
         </div>
-        <div class="card">
+        <div>
           <h3>Fund a program</h3>
           <p>
             Underwrite the design-build sprint, the career trek, or outreach kits.
@@ -410,9 +249,9 @@
         </div>
       </div>
 
-      <div class="btn-row mt-3">
-        <a class="btn btn--gold" href="mailto:aaeio@colorado.edu?subject=Partnering%20with%20AAEIO%20at%20CU%20Boulder">Email the chapter</a>
-        <a class="btn btn--ghost" href="https://www.aaeiousa.org/" target="_blank" rel="noopener">AAEIO National &#8599;</a>
+      <div class="actions mt-3">
+        <a class="btn" href="mailto:aaeiobuffs@colorado.edu?subject=Partnering%20with%20AAEIO%20at%20CU%20Boulder">Email the chapter</a>
+        <a class="go" href="https://www.aaeiousa.org/" target="_blank" rel="noopener">AAEIO National &#8599;</a>
       </div>
     </div>
   </section>
@@ -421,11 +260,10 @@
   <section class="section">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow">Last questions</p>
-        <h2>Before you sign up</h2>
+        <h2>Before you join</h2>
       </div>
 
-      <div class="faq measure">
+      <div class="faq">
         <details>
           <summary>I missed the start of the semester. Too late?</summary>
           <p>
@@ -450,17 +288,17 @@
           </p>
         </details>
         <details>
-          <summary>Is this a résumé-padding club?</summary>
+          <summary>Is this a resume-padding club?</summary>
           <p>
-            It can be — titles are real and we will not pretend otherwise. But the structure is
+            It can be. Titles are real and we will not pretend otherwise, but the structure is
             built so that holding a role means doing something: running events, managing a
             budget, scoping a project, or being accountable to a sponsor.
           </p>
         </details>
         <details>
-          <summary>How do I reach a person rather than a form?</summary>
+          <summary>How do I reach a person?</summary>
           <p>
-            Email <a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a> — it goes to the
+            Email <a href="mailto:aaeiobuffs@colorado.edu">aaeiobuffs@colorado.edu</a>. It goes to the
             executive board and someone will reply. The
             <a href="team.html">Team page</a> lists who owns what.
           </p>
@@ -471,15 +309,11 @@
 
   <section class="cta">
     <div class="wrap">
-      <div class="split">
-        <div>
-          <h2>That&rsquo;s everything</h2>
-          <p>Two minutes to sign up. Decide the rest later.</p>
-        </div>
-        <div class="btn-row" style="align-items:flex-end">
-          <a class="btn btn--dark" href="#interest-form">Sign up</a>
-          <a class="btn btn--ghost" href="events.html">Check the calendar</a>
-        </div>
+        <h2>Ready to join</h2>
+        <p>Join the group on BuffConnect. Decide the rest later.</p>
+      <div class="actions">
+        <a class="btn" href="https://buffconnect.colorado.edu/AAEIO/" target="_blank" rel="noopener">Open BuffConnect &#8599;</a>
+        <a class="go" href="events.html">Check the calendar</a>
       </div>
     </div>
   </section>
@@ -510,7 +344,7 @@
       <div>
         <h4>Connect</h4>
         <ul class="footer__links">
-          <li><a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a></li>
+          <li><a href="mailto:aaeiobuffs@colorado.edu">aaeiobuffs@colorado.edu</a></li>
           <li><a href="#">Instagram</a></li>
           <li><a href="#">LinkedIn</a></li>
           <li><a href="https://www.aaeiousa.org/" target="_blank" rel="noopener">AAEIO National &#8599;</a></li>
@@ -518,11 +352,12 @@
       </div>
     </div>
     <div class="footer__bottom">
-      <span>&copy; 2026&ndash;27 AAEIO &mdash; CU Boulder Chapter</span>
+      <span>&copy; AAEIO, CU Boulder Chapter</span>
       <span>Open to all majors and all backgrounds</span>
     </div>
   </div>
 </footer>
 
+<script src="assets/js/nav.js" defer></script>
 </body>
 </html>

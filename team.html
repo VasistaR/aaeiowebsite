@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2.5 27.5 9.25v13.5L16 29.5 4.5 22.75V9.25z' fill='none' stroke='%23CFB87C' stroke-width='3'/><circle cx='16' cy='16' r='4.75' fill='none' stroke='%23CFB87C' stroke-width='3'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -34,24 +34,31 @@
     <nav class="nav__menu" id="site-menu" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="events.html">Events</a>
+      <details class="nav__group">
+        <summary>Programs</summary>
+        <div class="nav__sub">
+          <a href="events.html">Events</a>
+          <!-- HIDDEN until the division launches: <a href="research.html">Research Labs</a> -->
+        </div>
+      </details>
       <a href="team.html" aria-current="page">Team</a>
-      <!-- HIDDEN until the division launches: <a href="research.html">Research Labs</a> -->
       <a class="nav__cta" href="join.html">Join</a>
       <a class="nav__ext" href="https://www.aaeiousa.org/" target="_blank" rel="noopener">National &#8599;</a>
     </nav>
   </div>
 </header>
 
+<!-- The LinkedIn icon, defined once and reused by every person below. -->
+<svg style="display:none"><symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol></svg>
+
 <main id="main">
 
-  <section class="hero hero--page">
+  <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Team</p>
-      <h1>The people who answer your email.</h1>
+      <h1>The people who run the chapter</h1>
       <p class="lede">
-        Every seat below is held by a student volunteer carrying a full engineering course
-        load. Reach out to whichever one is closest to what you need — none of us mind.
+        Every board seat is held by a student volunteer carrying a full engineering course
+        load.
       </p>
     </div>
   </section>
@@ -60,103 +67,73 @@
   <section class="section">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow">Executive board</p>
-        <h2>2026&ndash;27 board</h2>
+        <h2>Executive board</h2>
         <p class="lede">
-          Four officers and five directors, each owning a program area outright.
+          
         </p>
       </div>
 
-      <!-- EDIT EACH CARD:
-           1. Replace "TBD" in <h3> with the officer's name.
-           2. Replace the two initials in .person__avatar with their initials.
-           3. Replace the <p> with their major and year, e.g. "Mechanical Engineering '28".
-           4. Replace the mailto: with their real address, or delete .person__contact.
-           Keep the .person__role line as-is — it is the office, not the person. -->
-      <div class="grid grid--3">
-
+      <!-- EDIT EACH PERSON, advisors included:
+           1. Photo: put the file in assets/img/ and change the src. Portrait photos
+              work best; they are cropped to 4:5. Set alt to the person's name.
+           2. Name: replace "TBD".
+           3. LinkedIn: add the profile address to the link, like
+              <a class="person__linkedin" href="https://www.linkedin.com/in/name" ...>
+              Until it has an href the icon shows but does nothing. -->
+      <div class="people">
         <div class="person">
-          <div class="person__avatar" aria-hidden="true">&mdash;</div>
+          <img class="person__photo" src="assets/img/photo-slot.svg" alt="">
           <p class="person__role">President</p>
-          <h3>TBD</h3>
-          <p>Chapter direction, national liaison, faculty and department relations.</p>
-          <p class="person__contact"><a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a></p>
+          <h3>Neil Vaidya</h3>
+          <a class="person__linkedin" aria-label="LinkedIn profile"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
         </div>
-
         <div class="person">
-          <div class="person__avatar" aria-hidden="true">&mdash;</div>
-          <p class="person__role">Vice President</p>
-          <h3>TBD</h3>
-          <p>Internal operations, program oversight, stands in for the president.</p>
-          <p class="person__contact"><a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a></p>
+          <img class="person__photo" src="assets/img/photo-slot.svg" alt="">
+          <p class="person__role">Director of Finance and Outreach</p>
+          <h3>Vasista Ramachandruni</h3>
+          <a class="person__linkedin" aria-label="LinkedIn profile"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
         </div>
-
         <div class="person">
-          <div class="person__avatar" aria-hidden="true">&mdash;</div>
-          <p class="person__role">Treasurer</p>
-          <h3>TBD</h3>
-          <p>Budget, dues, sponsorships, and student government funding requests.</p>
-          <p class="person__contact"><a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a></p>
+          <img class="person__photo" src="assets/img/photo-slot.svg" alt="">
+          <p class="person__role">Director of Events and Special Events</p>
+          <h3>Abhishek Sachi</h3>
+          <a class="person__linkedin" aria-label="LinkedIn profile"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
         </div>
-
+      </div>
+      <div class="people people--4">
         <div class="person">
-          <div class="person__avatar" aria-hidden="true">&mdash;</div>
-          <p class="person__role">Secretary</p>
-          <h3>TBD</h3>
-          <p>Meeting minutes, membership records, room bookings, university compliance.</p>
-          <p class="person__contact"><a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a></p>
+          <img class="person__photo" src="assets/img/photo-slot.svg" alt="">
+          <p class="person__role">Junior Director of Finance and Outreach</p>
+          <h3>Neil Shrestha</h3>
+          <a class="person__linkedin" aria-label="LinkedIn profile"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
         </div>
-
         <div class="person">
-          <div class="person__avatar" aria-hidden="true">&mdash;</div>
-          <p class="person__role">Director of Professional Development</p>
-          <h3>TBD</h3>
-          <p>Workshops, resume clinics, interview prep, FE exam cohorts.</p>
-          <p class="person__contact"><a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a></p>
+          <img class="person__photo" src="assets/img/photo-slot.svg" alt="">
+          <p class="person__role">Junior Director of Finance and Outreach</p>
+          <h3>Jayanth Sibbala</h3>
+          <a class="person__linkedin" aria-label="LinkedIn profile"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
         </div>
-
         <div class="person">
-          <div class="person__avatar" aria-hidden="true">&mdash;</div>
-          <p class="person__role">Director of Events</p>
-          <h3>TBD</h3>
-          <p>Event calendar, logistics, catering, tours and the design-build sprint.</p>
-          <p class="person__contact"><a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a></p>
+          <img class="person__photo" src="assets/img/photo-slot.svg" alt="">
+          <p class="person__role">Junior Director of Events and Special Events</p>
+          <h3>Raunik Walia</h3>
+          <a class="person__linkedin" aria-label="LinkedIn profile"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
         </div>
-
         <div class="person">
-          <div class="person__avatar" aria-hidden="true">&mdash;</div>
-          <p class="person__role">Director of Mentorship</p>
-          <h3>TBD</h3>
-          <p>Builds and maintains the mentorship chains, matches members, runs check-ins.</p>
-          <p class="person__contact"><a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a></p>
+          <img class="person__photo" src="assets/img/photo-slot.svg" alt="">
+          <p class="person__role">Junior Director of Events and Special Events</p>
+          <h3>Suyash Pratap</h3>
+          <a class="person__linkedin" aria-label="LinkedIn profile"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
         </div>
-
-        <div class="person">
-          <div class="person__avatar" aria-hidden="true">&mdash;</div>
-          <p class="person__role">Director of Outreach</p>
-          <h3>TBD</h3>
-          <p>K&ndash;12 programming, nonprofit design work, first-generation student support.</p>
-          <p class="person__contact"><a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a></p>
-        </div>
-
-        <div class="person">
-          <div class="person__avatar" aria-hidden="true">&mdash;</div>
-          <p class="person__role">Director of Communications</p>
-          <h3>TBD</h3>
-          <p>Newsletter, social media, this website, and chapter branding.</p>
-          <p class="person__contact"><a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a></p>
-        </div>
-
       </div>
     </div>
   </section>
 
   <!-- ===================== ADVISORS ===================== -->
-  <section class="section section--panel">
+  <section class="section section--ink">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow">Advisors</p>
-        <h2>The people the board leans on</h2>
+        <h2>Advisors</h2>
         <p class="lede">
           A faculty advisor from the College of Engineering and Applied Science, and
           alumni advisors who have been through the degree and the job search already.
@@ -164,75 +141,42 @@
         </p>
       </div>
 
-      <!-- EDIT EACH CARD:
-           1. Replace "TBD" in <h3> with the advisor's name.
-           2. Replace the em dash in .person__avatar with their initials.
-           3. Replace the <p> with their department, or their class year, company
-              and discipline, e.g. "AeroEng '19 — Structures, Ball Aerospace".
-           4. Replace the mailto: with their real address, or delete the line.
-           Keep the .person__role line as-is — it is the role, not the person. -->
-      <div class="grid grid--4">
-
-        <div class="person">
-          <div class="person__avatar" aria-hidden="true">&mdash;</div>
-          <p class="person__role">Faculty Advisor</p>
-          <h3>TBD</h3>
-          <p>
-            A faculty member in the College of Engineering and Applied Science. Advises on
-            chapter direction and provides the university sponsorship a registered student
-            organization requires.
-          </p>
-          <p class="person__contact">Appointment pending</p>
-        </div>
-
-        <div class="person">
-          <div class="person__avatar" aria-hidden="true">&mdash;</div>
-          <p class="person__role">Alumni Advisor</p>
-          <h3>TBD</h3>
-          <p>
-            Practicing engineer and chapter alum. Advises on industry programming and
-            opens doors for members entering the field.
-          </p>
-          <p class="person__contact"><a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a></p>
-        </div>
-
-        <div class="person">
-          <div class="person__avatar" aria-hidden="true">&mdash;</div>
-          <p class="person__role">Alumni Advisor</p>
-          <h3>TBD</h3>
-          <p>
-            Practicing engineer and chapter alum. Advises on mentorship and the
-            professional development track.
-          </p>
-          <p class="person__contact"><a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a></p>
-        </div>
-
-        <div class="person">
-          <div class="person__avatar" aria-hidden="true">&mdash;</div>
-          <p class="person__role">Alumni Advisor</p>
-          <h3>TBD</h3>
-          <p>
-            Practicing engineer and chapter alum. Advises on the national AAEIO
-            relationship and long-term chapter continuity.
-          </p>
-          <p class="person__contact"><a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a></p>
-        </div>
-
+      <div class="people people--4">
+          <div class="person">
+            <img class="person__photo" src="assets/img/james-harper.jpg" alt="James Harper">
+            <p class="person__role">Faculty Advisor</p>
+            <h3>Prof. James Harper, PhD, PE</h3>
+            <a class="person__linkedin" aria-label="LinkedIn profile"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+          </div>
+          <div class="person">
+            <img class="person__photo" src="assets/img/pradyumna-rao.jpg" alt="Pradyumna Rao">
+            <p class="person__role">Alumni Advisor and Founder of AAEIO CU Boulder</p>
+            <h3>Pradyumna Rao</h3>
+            <a class="person__linkedin" aria-label="LinkedIn profile"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+          </div>
+          <div class="person">
+            <img class="person__photo" src="assets/img/photo-slot.svg" alt="">
+            <p class="person__role">Alumni Advisor</p>
+            <h3>Abijith Ramachandran</h3>
+            <a class="person__linkedin" aria-label="LinkedIn profile"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+          </div>
+          <div class="person">
+            <img class="person__photo" src="assets/img/sudhanva-manjunath.jpg" alt="Sudhanva Manjunath">
+            <p class="person__role">Alumni Advisor</p>
+            <h3>Sudhanva Manjunath</h3>
+            <a class="person__linkedin" aria-label="LinkedIn profile"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+          </div>
       </div>
     </div>
   </section>
 
   <section class="cta">
     <div class="wrap">
-      <div class="split">
-        <div>
-          <h2>Want to get involved?</h2>
-          <p>The chapter is built out of whoever shows up first. That can be you.</p>
-        </div>
-        <div class="btn-row" style="align-items:flex-end">
-          <a class="btn btn--dark" href="join.html">Join AAEIO</a>
-          <a class="btn btn--ghost" href="mailto:aaeio@colorado.edu">Email the board</a>
-        </div>
+        <h2>Want to get involved?</h2>
+        <p>The chapter is built out of whoever shows up first. That can be you.</p>
+      <div class="actions">
+        <a class="btn" href="join.html">Join AAEIO</a>
+        <a class="go" href="events.html">See upcoming events</a>
       </div>
     </div>
   </section>
@@ -263,7 +207,7 @@
       <div>
         <h4>Connect</h4>
         <ul class="footer__links">
-          <li><a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a></li>
+          <li><a href="mailto:aaeiobuffs@colorado.edu">aaeiobuffs@colorado.edu</a></li>
           <li><a href="#">Instagram</a></li>
           <li><a href="#">LinkedIn</a></li>
           <li><a href="https://www.aaeiousa.org/" target="_blank" rel="noopener">AAEIO National &#8599;</a></li>
@@ -271,11 +215,12 @@
       </div>
     </div>
     <div class="footer__bottom">
-      <span>&copy; 2026&ndash;27 AAEIO &mdash; CU Boulder Chapter</span>
+      <span>&copy; AAEIO, CU Boulder Chapter</span>
       <span>Open to all majors and all backgrounds</span>
     </div>
   </div>
 </footer>
 
+<script src="assets/js/nav.js" defer></script>
 </body>
 </html>

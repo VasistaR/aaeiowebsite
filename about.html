@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2.5 27.5 9.25v13.5L16 29.5 4.5 22.75V9.25z' fill='none' stroke='%23CFB87C' stroke-width='3'/><circle cx='16' cy='16' r='4.75' fill='none' stroke='%23CFB87C' stroke-width='3'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -34,9 +34,14 @@
     <nav class="nav__menu" id="site-menu" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="about.html" aria-current="page">About</a>
-      <a href="events.html">Events</a>
+      <details class="nav__group">
+        <summary>Programs</summary>
+        <div class="nav__sub">
+          <a href="events.html">Events</a>
+          <!-- HIDDEN until the division launches: <a href="research.html">Research Labs</a> -->
+        </div>
+      </details>
       <a href="team.html">Team</a>
-      <!-- HIDDEN until the division launches: <a href="research.html">Research Labs</a> -->
       <a class="nav__cta" href="join.html">Join</a>
       <a class="nav__ext" href="https://www.aaeiousa.org/" target="_blank" rel="noopener">National &#8599;</a>
     </nav>
@@ -45,10 +50,9 @@
 
 <main id="main">
 
-  <section class="hero hero--page">
+  <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">About the chapter</p>
-      <h1>A professional network, built on campus.</h1>
+      <h1>A professional network, built on campus</h1>
       <p class="lede">
         Most engineering students meet their first practicing engineer at a career fair,
         two months before graduation. We think that is backwards.
@@ -59,14 +63,13 @@
   <!-- ===================== MISSION ===================== -->
   <section class="section">
     <div class="wrap">
-      <div class="split split--lead">
+      <div class="split">
         <div>
-          <p class="eyebrow">Mission</p>
           <h2>Make the professional side of engineering a four-year habit</h2>
           <p>
             AAEIO at CU Boulder exists to close the distance between the Engineering Center
             and the profession outside it. We run the chapter so that a student in any
-            program — undergraduate through doctoral — has a standing place to find a mentor,
+            program, undergraduate through doctoral, has a standing place to find a mentor,
             practice the parts of the job that are not graded, build something with people
             outside their department, and meet engineers who were sitting in the same seats
             five, ten, or thirty years ago.
@@ -79,7 +82,7 @@
             only half open to them.
           </p>
         </div>
-        <div>
+        <div class="stack">
           <div class="notice">
             <p>
               <strong>Open to all.</strong> Membership in the CU Boulder chapter is open to
@@ -89,38 +92,33 @@
             </p>
           </div>
 
-          <div class="grid mt-2">
-            <div class="card">
-              <span class="card__num">Affiliation</span>
+          <div class="notice">
               <h3>Chapter and national</h3>
               <p>
                 We are a student chapter of a national professional organization. The
-                chapter handles everything on campus — meetings, events, mentorship,
+                chapter handles everything on campus: meetings, events, mentorship and
                 projects. The national body provides the alumni and professional network
                 we plug into, and connects chapters at other universities.
               </p>
-              <a class="card__more" href="https://www.aaeiousa.org/" target="_blank" rel="noopener">Visit AAEIO National &#8599;</a>
+              <p><a class="go" href="https://www.aaeiousa.org/" target="_blank" rel="noopener">Visit AAEIO National &#8599;</a></p>
             </div>
-          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===================== PILLARS ===================== -->
-  <section class="section section--panel">
+  <section class="section section--ink">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow">How we operate</p>
         <h2>Four pillars</h2>
         <p class="lede">
           Every event the chapter runs has to serve one of these. If it does not, we do not run it.
         </p>
       </div>
 
-      <div class="grid grid--2">
-        <div class="card">
-          <span class="card__num">Pillar 01</span>
+      <div class="programs">
+        <div>
           <h3>Professional readiness</h3>
           <p>
             The skills no syllabus covers: explaining your work to a non-engineer, reading
@@ -129,8 +127,7 @@
             fixed semester schedule so they land before deadlines, not after.
           </p>
         </div>
-        <div class="card">
-          <span class="card__num">Pillar 02</span>
+        <div>
           <h3>Mentorship chains</h3>
           <p>
             Mentorship is structured, not left to chance. New members are placed into a
@@ -139,8 +136,7 @@
             side has to invent what to talk about.
           </p>
         </div>
-        <div class="card">
-          <span class="card__num">Pillar 03</span>
+        <div>
           <h3>Technical practice</h3>
           <p>
             Design-build sprints, site and lab tours, equipment training, and
@@ -148,8 +144,7 @@
             drawings, data and standards alongside people whose training differs from yours.
           </p>
         </div>
-        <div class="card">
-          <span class="card__num">Pillar 04</span>
+        <div>
           <h3>Service and access</h3>
           <p>
             Engineering demonstrations in Boulder Valley K&ndash;12 classrooms, pro-bono
@@ -161,16 +156,60 @@
     </div>
   </section>
 
-  <!-- ===================== DISCIPLINES ===================== -->
-  <section class="section" id="disciplines">
+  <!-- ===================== PROGRAMS ===================== -->
+  <section class="section" id="programs">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow">Who we&rsquo;re for</p>
+        <h2>What we offer</h2>
+        <p class="lede">Three ways in. Take one or all of them.</p>
+      </div>
+
+      <!-- TO ADD A PROGRAM: copy one <div> block. For its photo, put the file in
+           assets/img/ and change the src and alt. -->
+      <div class="showcase">
+        <div>
+          <img src="assets/img/photo-slot.svg" alt="">
+          <h3>Events</h3>
+          <p>Industry nights, resume clinics, site tours and a 48-hour design-build sprint,
+            open to the whole campus.</p>
+          <p><a class="go" href="events.html">See the schedule</a></p>
+        </div>
+        <div>
+          <img src="assets/img/photo-slot.svg" alt="">
+          <h3>Mentorship</h3>
+          <p>A chain that runs from first-year to upperclassman to graduate student to
+            working engineer.</p>
+          <p><a class="go" href="join.html">Join to get matched</a></p>
+        </div>
+        <div>
+          <img src="assets/img/photo-slot.svg" alt="">
+          <h3>Outreach</h3>
+          <p>Engineering demos in Boulder Valley K&ndash;12 classrooms and design work for
+            local nonprofits.</p>
+          <p><a class="go" href="join.html">Join to help out</a></p>
+        </div>
+        <!-- HIDDEN until the division launches:
+        <div>
+          <img src="assets/img/photo-slot.svg" alt="">
+          <h3>Research Labs</h3>
+          <p>Small student teams on real engineering problems, sponsored by faculty and
+            industry.</p>
+          <p><a class="go" href="research.html">Read the plan</a></p>
+        </div>
+        -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DISCIPLINES ===================== -->
+  <section class="section section--flush" id="disciplines">
+    <div class="wrap">
+      <div class="section__head section__head--wide">
         <h2>Every program in the College of Engineering and Applied Science</h2>
         <p class="lede">
           Listed in full, because &ldquo;engineering club&rdquo; too often means one
-          department in practice. If your program is on this list, the chapter is for you —
-          and if it is not, you are still welcome.
+          department in practice. If your program is on this list, the chapter is for you.
+          If it is not, you are still welcome.
         </p>
       </div>
 
@@ -261,55 +300,22 @@
   </section>
 
   <!-- ===================== STRUCTURE ===================== -->
-  <section class="section section--panel">
+  <section class="section section--gold">
     <div class="wrap">
       <div class="split">
+        <h2>How the chapter is run</h2>
         <div>
-          <p class="eyebrow">Structure</p>
-          <h2>How the chapter is run</h2>
           <p>
-            An executive board handles chapter operations, supported by directors who each
-            own a program area, and advised by a faculty member and chapter alumni. There
-            is usually a way in whenever you decide you want one — ask the board what needs
+            A president leads the chapter with two directors, one for finance and outreach
+            and one for events and special events. Each director works with two junior
+            directors, and a faculty member and chapter alumni advise the board.
+          </p>
+          <p>
+            Decisions that affect the constitution or the event calendar go to a member
+            vote. There is usually a way in whenever you want one. Ask the board what needs
             doing and you will get an answer.
           </p>
-          <p>
-            General body meetings run on a fixed cadence so the semester is predictable.
-            Decisions that affect dues, the constitution, or the event calendar go to a
-            member vote.
-          </p>
-          <p class="mt-2">
-            <a class="btn btn--ghost" href="team.html">Meet the board</a>
-          </p>
-        </div>
-        <div>
-          <p class="eyebrow">Roadmap</p>
-          <h2 class="sr-only">Chapter roadmap</h2>
-          <!-- EDIT: adjust these milestones to the chapter's actual timeline. -->
-          <ul class="timeline">
-            <li>
-              <span class="when">Phase 01 &middot; Complete</span>
-              <h3>Founding interest</h3>
-              <p>Founding members gathered, faculty advisor identified, national affiliation opened.</p>
-            </li>
-            <li>
-              <span class="when">Phase 02 &middot; In progress</span>
-              <h3>Recognition and chartering</h3>
-              <p>Constitution ratified, CU Boulder student organization registration, chapter charter from AAEIO National.</p>
-            </li>
-            <li>
-              <span class="when">Phase 03 &middot; Spring 2027</span>
-              <h3>Full programming</h3>
-              <p>Mentorship chains live, industry nights, workshop series, first design-build sprint.</p>
-            </li>
-            <!-- HIDDEN until the division launches:
-            <li>
-              <span class="when">Phase 04 &middot; Planned</span>
-              <h3>Research Labs division</h3>
-              <p>Sponsored student research teams stand up as a formal chapter division.</p>
-            </li>
-            -->
-          </ul>
+          <p class="mt-2"><a class="go" href="team.html">Meet the board</a></p>
         </div>
       </div>
     </div>
@@ -319,18 +325,16 @@
   <section class="section">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow">Questions</p>
-        <h2>Before you ask</h2>
+        <h2>Common questions</h2>
       </div>
 
-      <div class="faq measure">
+      <div class="faq">
         <details>
           <summary>Do I have to be of Indian origin to join?</summary>
           <p>
             No. The organization was founded by and for Indian-American engineers, and that
-            heritage is part of who we are — but chapter membership is open to every CU Boulder
-            student without exception. A substantial share of our members have no connection to
-            India at all, and that is by design, not tolerance.
+            heritage is part of who we are. Chapter membership is open to every CU Boulder
+            student without exception.
           </p>
         </details>
         <details>
@@ -354,7 +358,7 @@
           <summary>How much time does membership take?</summary>
           <p>
             As little as one general body meeting a month. Members who want more take on a
-            mentorship chain or a project team — typically two to four hours a
+            mentorship chain or a project team, typically two to four hours a
             week during an active sprint. Nothing is mandatory beyond showing up to what you
             signed up for.
           </p>
@@ -362,17 +366,14 @@
         <details>
           <summary>Are there dues?</summary>
           <p>
-            Dues are kept deliberately low and are waived on request, no questions asked and no
-            documentation required. Current amounts are listed on the
-            <a href="join.html">Join page</a>. Cost should never be the reason someone cannot
-            participate.
+            No. Membership is free, and you can come to events without being a member.
           </p>
         </details>
         <details>
           <summary>How is this different from ASME, IEEE, ASCE or SHPE?</summary>
           <p>
             Those are discipline societies or identity-based organizations with their own strong
-            programming, and we encourage joining them too — many members do. AAEIO is
+            programming, and we encourage joining them too. AAEIO is
             cross-disciplinary by construction: our events deliberately mix departments, and our
             professional network reaches across industries rather than concentrating in one.
             We coordinate with other CEAS organizations rather than competing for the same hour.
@@ -384,15 +385,11 @@
 
   <section class="cta">
     <div class="wrap">
-      <div class="split">
-        <div>
-          <h2>Still reading?</h2>
-          <p>Then you are probably the kind of person we want on the roster.</p>
-        </div>
-        <div class="btn-row" style="align-items:flex-end">
-          <a class="btn btn--dark" href="join.html">Join AAEIO</a>
-          <a class="btn btn--ghost" href="events.html">Come to an event first</a>
-        </div>
+        <h2>Join the chapter</h2>
+        <p>Membership is open to every CU Boulder student, engineering major or not.</p>
+      <div class="actions">
+        <a class="btn" href="join.html">Join AAEIO</a>
+        <a class="go" href="events.html">Come to an event first</a>
       </div>
     </div>
   </section>
@@ -423,7 +420,7 @@
       <div>
         <h4>Connect</h4>
         <ul class="footer__links">
-          <li><a href="mailto:aaeio@colorado.edu">aaeio@colorado.edu</a></li>
+          <li><a href="mailto:aaeiobuffs@colorado.edu">aaeiobuffs@colorado.edu</a></li>
           <li><a href="#">Instagram</a></li>
           <li><a href="#">LinkedIn</a></li>
           <li><a href="https://www.aaeiousa.org/" target="_blank" rel="noopener">AAEIO National &#8599;</a></li>
@@ -431,11 +428,12 @@
       </div>
     </div>
     <div class="footer__bottom">
-      <span>&copy; 2026&ndash;27 AAEIO &mdash; CU Boulder Chapter</span>
+      <span>&copy; AAEIO, CU Boulder Chapter</span>
       <span>Open to all majors and all backgrounds</span>
     </div>
   </div>
 </footer>
 
+<script src="assets/js/nav.js" defer></script>
 </body>
 </html>

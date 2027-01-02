@@ -4,22 +4,25 @@ Static website for the CU Boulder student chapter of the American Association of
 Engineers of Indian Origin ([AAEIO National](https://www.aaeiousa.org/)).
 
 No build step, no dependencies, no framework. Open `index.html` in a browser and
-it works. The only JavaScript is `assets/js/gear.js`, which animates the hero
-gear and is a progressive enhancement — every page, including the mobile menu,
-reads and works with scripting disabled.
+it works. There are two small scripts, one for the hero gear and one that opens the
+Programs menu on hover. Both are optional: every page and both menus work with scripting
+disabled.
 
 ## Pages
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home — hero with the particle gear, what we do, disciplines, upcoming events, Research Labs teaser |
-| `about.html` | Mission, pillars, full CEAS program list (`#disciplines`), structure, roadmap, FAQ |
-| `events.html` | Upcoming events, recurring programs, signature events, archive, host-an-event |
-| `team.html` | Executive board, division leadership, committees, how to run for a seat |
+| `index.html` | Home — oversized particle gears, spring timetable, mentorship chain and programs, majors, hidden Research Labs teaser |
+| `about.html` | Mission, pillars, full CEAS program list (`#disciplines`), programs with photos (`#programs`), structure, FAQ |
+| `events.html` | Upcoming events, past event highlights (`#past`), host-an-event. Recurring programs are commented out |
+| `team.html` | Executive board (three leads, then four junior directors), advisors |
 | `research.html` | **Hidden.** The planned Research Labs division — see below |
-| `join.html` | Eligibility, steps, benefits, dues, sign-up form, partner info (`#partner`) |
-| `assets/css/site.css` | All styles, including the gear's resting layout |
-| `assets/js/gear.js` | The hero gear's rotation and cursor repulsion. The only script on the site |
+| `join.html` | Joining on BuffConnect (`#interest-form`), eligibility, benefits, partner info (`#partner`) |
+| `assets/css/site.css` | The whole design, shared by every page, including the gear's resting layout |
+| `assets/css/home.css` | Only what the home page adds: opener, gear size and placement, timetable, mentorship chain, majors |
+| `assets/js/gear.js` | The hero gear's rotation and cursor repulsion |
+| `assets/js/nav.js` | Opens the Programs menu on hover, closes it on an outside click or Escape |
+| `assets/img/photo-slot.svg` | The gold placeholder shown wherever a photo is still missing |
 
 ## Research Labs is hidden, not deleted
 
@@ -33,42 +36,44 @@ To bring it back, search the repo for:
 HIDDEN until the division launches
 ```
 
-That turns up everything in one pass: the nav entry and footer entry on all five
-visible pages, the teaser section on `index.html`, the roadmap milestone on
-`about.html`, the Research Showcase card on `events.html`, and on `join.html` a
-benefit card, a partner card and a form option. The longer comments note the
-couple of knock-on edits (card numbering on `join.html`, the cream/white section
-rhythm on `index.html`).
+That turns up everything in one pass: the entry in the Programs menu and the footer
+entry on all five visible pages, the teaser section on `index.html`, a program on
+`about.html`, and on `join.html` a benefit card and a partner card. The comment on
+`index.html` covers one knock-on edit, the color of the section next to it.
 
 A handful of sentences that merely *mentioned* Research Labs in passing were
 reworded rather than commented, since half a commented sentence is not
 restorable. Those will need a human eye when the division launches — they are on
-`join.html` (the graduate membership card, the "pick one thing" step, the
-affiliate card) and in the `about.html` FAQ.
+`join.html` (the graduate membership card, the affiliate card) and in the `about.html` FAQ.
 
 `research.html` carries `noindex, nofollow` and an explanatory banner at the top
 so nobody deletes it as dead code.
 
 ## Design notes
 
-**Gold is the primary colour.** CU Boulder gold (`#CFB87C`) carries the site:
-the navbar, every hero, the stat strip and the event date chips are all gold.
-Black and white are accents only — black for type, the closing CTA band and the
-footer; white for cards, panels and the rim particles on the gear.
+**It is set like an engineering poster.** Flat fields of color, one typeface, 2px
+ink rules and square corners. There are no boxes around text, no outlined buttons
+and no small labels above headings.
 
-**Sections do not alternate dark and light.** Everything sits on one warm field
-(`--paper`, a cream tinted toward the gold) and section rhythm comes from
-white panels (`.section--panel`), hairline rules and spacing instead of inverted
-bands. There is exactly one black moment per page, at the closing band. If you
-add a section, alternate `.section` and `.section .section--panel` so two
-identical backgrounds never meet.
+**Three fields: gold, white and black.** CU Boulder gold (`#CFB87C`) carries the
+navbar, every hero and the closing section. A section is white by default; add
+`.section--ink` for black or `.section--gold` for gold. Anything placed inside
+adapts to its field. Never put two black or two gold sections next to each other,
+and use `.section--flush` on the second of two white ones.
 
-**Type is Space Grotesk at every size.** The small tracked-out uppercase labels
-are the same family, not a second font — `--font-display`, `--font-body` and
-`--font-mono` all resolve to it, so older rules keep working.
+**Type is Archivo at every size.** Headlines use its narrow width, body text the
+normal width. Hierarchy comes from size and color, and weights stay between 400
+and 600.
 
-**Engineering, not ethnic.** The visual language is drafting-paper grid, tracked
-labels, `01 / 02 / 03` numbering and the gear. There is deliberately no Indian
+**One solid button, then a plain link.** `.btn` is the main action and `.go` is the
+quieter one next to it.
+
+**Spacing sits on a 4px grid.** Fixed margins, paddings and gaps are multiples of
+`.25rem`. Large section spacing scales with the window.
+
+**Engineering, not ethnic.** The visual language is the gear, ruled
+lines and plain lists. Numbers appear only where order matters, like the steps on
+`join.html`. There is deliberately no Indian
 visual motif anywhere — the chapter is open to all and the design should not
 suggest otherwise. Please keep it that way.
 
@@ -78,7 +83,7 @@ environmental and materials work rather than computing.
 
 ## The particle gear
 
-Two meshing gears built from 234 dots in the home-page hero. The work is split
+Two meshing gears built from 247 dots in the home-page hero. The work is split
 in two: **`site.css` owns the resting state** (where each dot sits, how big it
 is, what colour it is) and **`gear.js` owns the motion** (rotation and the
 per-dot cursor repulsion).
@@ -89,10 +94,15 @@ it, and moves directly away along that vector, swelling and tinting as it goes.
 Dots at the cursor are flung hard; dots on the far side of the hub do not move
 at all. The gear is meant to lose its shape under your hand.
 
-Geometry is authored in a 460-unit square with the origin at the hub. The CSS
+Geometry is authored in a 530-unit square, each gear around its own hub. The CSS
 renders it through `--u` (one design unit in container-query units) so the
 assembly scales with the stage instead of overflowing on narrow screens, and
-`gear.js` works in the same 460-unit space.
+`gear.js` works in the same 530-unit space.
+
+The gears have 14 and 9 teeth at the same tooth spacing, with hubs 292 units apart,
+so they interlock. The small gear turns at 14/9 the speed of the main one, and its
+teeth are phased in the markup so a gap faces each tooth of the main gear. Changing
+one of those numbers on its own breaks the mesh.
 
 Each particle is one `<i>`:
 
@@ -111,7 +121,7 @@ cursor into that gear's rotating frame once (not once per dot), then for every
 particle computes its own distance, a squared falloff, and a push directly away
 from the cursor — writing one `transform` per dot. Colour is a separate write
 that forces a repaint, so it is only touched when a dot crosses into a new tint
-bucket, which is typically a couple of dozen dots rather than all 234.
+bucket, which is typically a couple of dozen dots rather than all 247.
 
 **Why it is JavaScript.** This was originally built as a pure-CSS effect: a
 16×16 grid of invisible hover sensors fed the cursor position into custom
@@ -137,9 +147,10 @@ the top of `gear.js`:
 
 - `GEARS[].range` — how far each gear's influence reaches
 - `GEARS[].force` — how hard it throws
-- `GEARS[].speed` — spin rate in degrees per second; negative counter-rotates
-- `GEARS[].cx` `cy` — each gear's hub offset in design units. **The small gear's
-  offset is also expressed in CSS** as `inset`/`width` on `.gear--small`; keep
+- `MAIN_SPEED` — spin rate of the main gear in degrees per second; the small gear
+  follows from the tooth ratio
+- `GEARS[].cx` `cy` — each gear's hub offset in design units. **The same
+  offsets are in CSS** as `--cx`/`--cy` on `.gear--main` and `.gear--small`; keep
   the two in step or it will measure the cursor from the wrong place
 - `SWELL` — extra scale on a dot under the cursor
 - `EASE` — cursor smoothing, lower is laggier
@@ -157,37 +168,33 @@ simply never engages on a device with no pointer.
 Everything that needs a real value is marked with an `EDIT:` HTML comment.
 Search the repo for `EDIT:` to find them all. The important ones:
 
-1. **Contact address.** `aaeio@colorado.edu` is a placeholder and appears in the
-   footer of all six pages plus several `mailto:` links. Find and replace it
-   everywhere.
+1. **Contact address.** `aaeiobuffs@colorado.edu` appears in the footer of all six
+   pages plus several `mailto:` links. If it ever changes, replace it everywhere.
 2. **Social links.** The Instagram and LinkedIn entries in every footer are
    `href="#"`.
-3. **Team names.** Every card in `team.html` reads `TBD`. Each card has a comment
-   listing the four things to change: name, avatar initials, major and year, and
-   email.
+3. **Team.** In `team.html`, people without a photo show the gold placeholder, and each
+   LinkedIn icon does nothing until its link has an `href`. See below.
 4. **Events.** The schedule in `events.html` is a plausible placeholder for Spring
-   2027. Replace with the real calendar; the home page repeats the three soonest
-   events and must be updated alongside it.
-5. **Dues.** `join.html` shows `$15` / `$25`. Set these to whatever the membership
-   actually votes.
-6. **Stats.** The four figures in the home page hero (`founded`, `events per
-   semester`, etc.) are placeholders.
-7. **The sign-up form.** `join.html` contains a form with `action="#"`. Static
-   hosting cannot process submissions — see below.
+   2027. Events run every other
+   Wednesday from January 20, except the weekend sprint. Replace with the real calendar; the home page repeats the whole
+   schedule as a timetable and must be updated alongside it.
+5. **Founding year.** The home page states when the chapter was founded. Confirm it
+   once the charter is official.
+6. **BuffConnect.** The buttons on `join.html` open [the chapter's group page](https://buffconnect.colorado.edu/AAEIO/).
+   Joining the group is what puts someone on the mailing list.
 
-## Making the sign-up form work
+## Adding photos, people and past events
 
-Pick one:
+Put photos in `assets/img/`. Any size works, since each one is cropped to fill its
+frame, but keep files under about 500 KB so pages load quickly.
 
-- **Google Form (simplest).** Create the form, then point the "Sign up" buttons
-  at its URL and delete the `<form>` block in `join.html`. Or embed it with the
-  Google-provided `<iframe>` in place of the form.
-- **Formspree / Basin / Netlify Forms.** Replace `action="#"` with the endpoint
-  they give you and set `method="post"`. The existing field `name` attributes
-  (`name`, `email`, `program`, `year`, `interest`, `notes`) come through as-is.
-
-Until then the form renders but submitting does nothing, which is why the page
-also offers a `mailto:` link beside the submit button.
+- **A past event:** in `events.html`, find `TO ADD A PAST EVENT`. Copy one
+  `<article class="highlight">` block, paste it at the top of the list and change the
+  text. List one `<img>` per photo; the layout adjusts to the number.
+- **A person:** in `team.html`, change the photo `src`, the name, and add an `href` to
+  the LinkedIn link.
+- **A program:** in `about.html`, find `TO ADD A PROGRAM`. If it has its own page, add
+  that page inside `nav__sub` in the navbar of all six pages too.
 
 ## Program lists
 
@@ -229,10 +236,10 @@ with an underscore.
 ## Accessibility
 
 Built in and worth not regressing: skip link on every page, visible focus rings,
-semantic landmarks, `aria-current` on the active nav item, labelled form fields,
+semantic landmarks, `aria-current` on the active nav item, 
 keyboard-operable FAQ via `<details>`, a decorative gear that is `aria-hidden`
 and respects `prefers-reduced-motion`, and text that meets WCAG AA contrast on
-both the gold and the cream.
+gold, white and black.
 
 One known tradeoff: the menu toggle is a checkbox rather than a `<button>`, so a
 screen reader announces it as a checkbox instead of an expandable button. It
@@ -241,11 +248,12 @@ at mobile widths, and `display: none` above the breakpoint so nobody tabs onto a
 dead control.
 
 This was the price of having no JavaScript at all, and that argument no longer
-holds now that `gear.js` exists. **Swapping the toggle back to a `<button>` with
+holds now that the site has scripts. **Swapping the toggle back to a `<button>` with
 `aria-expanded`, driven by a few lines in a script, is the single biggest
 accessibility win available here** — worth doing next. Keep it working without
 JS if you can (the checkbox can stay as the fallback), since the menu is the
 only way to navigate on a phone.
 
-If you change the palette, re-check the gold tones first — black on `#CFB87C` and
-`--gold-deep` on cream are the tightest pairings on the site.
+If you change the palette, re-check the gold tones first. `--gold-700` on
+white is the tightest pairing on the site and is only for large type, like the
+majors on the home page.

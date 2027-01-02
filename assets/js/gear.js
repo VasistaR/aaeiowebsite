@@ -12,7 +12,7 @@
      - for every dot, measures its own distance to the cursor, pushes it
        directly away with a squared falloff, swells it, and tints it
 
-   Geometry is authored in a 460-unit square with the origin at the hub, the
+   Geometry is authored in a 530-unit square, each gear around its own hub, the
    same space the markup's --x / --y use, and scaled to pixels by `u`.
    ========================================================================== */
 (function () {
@@ -23,14 +23,19 @@
 
   /* ---- tunables -------------------------------------------------------- */
 
-  var DESIGN = 460;   // the authoring square
+  var DESIGN = 530;   // the authoring square
   var SWELL  = 0.7;   // extra scale on a dot sitting under the cursor
   var EASE   = 0.2;   // cursor smoothing per frame, 0..1
   var TINT   = 0.65;  // how far rim/hub dots tint toward gold at full strength
 
+  // Meshed gears turn at the inverse ratio of their teeth, so the small gear's
+  // speed is derived from the main one. Change MAIN_SPEED, not the ratio.
+  var MAIN_SPEED = 7.5;   // degrees per second
+
+  // cx / cy repeat --cx / --cy on .gear--main and .gear--small in site.css.
   var GEARS = [
-    { sel: '.gear--main',  cx: 0,     cy: 0,     range: 82.5, force: 125, speed:  7.5 },
-    { sel: '.gear--small', cx: 147.2, cy: 147.2, range: 70,   force:  95, speed: -15  }
+    { sel: '.gear--main',  cx: -73,   cy: -73,   range: 82.5, force: 125, speed: MAIN_SPEED },
+    { sel: '.gear--small', cx: 133.5, cy: 133.5, range: 76,   force: 110, speed: -MAIN_SPEED * 14 / 9 }
   ];
 
   var INK  = [18, 18, 18];
